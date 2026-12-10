@@ -1,0 +1,13 @@
+# Environment variables & API keys
+.env
+
+# Dependencies (can be reinstalled with npm install)
+node_modules/
+
+# Local JSON database (keeps user data private)
+backend/data/data.json
+
+# Build outputs & OS files
+dist/
+.DS_Store
+Thumbs.db
