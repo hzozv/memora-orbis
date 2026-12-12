@@ -13,7 +13,7 @@ function createDefaultUserRecord(userId) {
 }
 
 function getOrCreateUser(db, userId) {
-    const userRecord = (db.users || []).find((user) => user.UserID === userId);
+    let userRecord = (db.users || []).find((user) => user.UserID === userId);
 
     if (!userRecord) {
         userRecord = createDefaultUserRecord(userId);

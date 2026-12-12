@@ -28,7 +28,7 @@ passport.use(
         const db = JSON.parse(rawData);
 
         const existingCount = (db.users || []).length;
-        getOrCreateUser(db, profile.id);
+        getOrCreateUser(db, profile.id); // Custom function
 
         // Only write to data file if a brand-new user record was added
         if (db.users.length > existingCount) {
