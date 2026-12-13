@@ -1,3 +1,3 @@
 <template>
-    <p>e</p>
+THis is UserProfileView.vue
 </template>

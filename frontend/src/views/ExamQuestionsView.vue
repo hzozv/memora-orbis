@@ -1,3 +1,3 @@
 <template>
-    <p>e</p>
+This is ExamQuestionsView.vue
 </template>

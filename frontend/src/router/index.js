@@ -64,6 +64,10 @@ const routes = [
     path: "/logout",
     name: "logout",
    component: LogoutView
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
   }
 ]
 

@@ -31,6 +31,31 @@ export default {
             totalXp: 0,
             overflowedXp: 0
         }
+    },
+    async mounted() {
+        await this.fetchProgression();
+    },
+    methods: {
+        async fetchProgression() {
+            try {
+                const response = await fetch("http://localhost:3000/api/progression", {credentials: "include"});
+            
+                if (!response.ok) {
+                    throw new Error("Failed to load progression stats");
+                }
+
+                const data = await response.json();
+                this.currentLvl = data.currentLvl;
+                this.currentXp = data.currentXp;
+                this.currentMaxXp = data.currentMaxXp;
+                this.totalXp = data.totalXp;
+                this.overflowedXp = data.overflowedXp;
+            } catch (error) {
+                console.error("Error fetching progression: ", error);
+            }
+
+            
+        }
     }
 }
 </script>
@@ -39,6 +64,4 @@ export default {
 progress {
     width: 100%;
 }
-
-
 </style>
