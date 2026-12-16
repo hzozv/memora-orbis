@@ -21,7 +21,7 @@ app.use(
   })
 );
 
-app.use(express.json()); // Auto parse incoming requests
+app.use(express.json({limit: "50kb"})); // Auto parse incoming requests
 
 // Session & Passport middleware (must come BEFORE routes)
 app.use(
@@ -44,11 +44,25 @@ app.use(passport.session());
 const authRoutes = require("./services/user_authentication_service.js"); 
 const taskRoutes = require("./services/task_service.js"); 
 const streakRoutes = require("./services/streak_service.js");
+const progressionRoutes = require("./services/progression_service.js");
 
 // Mounts all routes onto the root path (/)
 app.use("/", authRoutes);
 app.use("/", taskRoutes);
 app.use("/", streakRoutes);
+app.use("/", progressionRoutes);
+
+// Implementing of Iteration Test 2.41
+// Handle oversized payloads (413) and malformed JSON syntax (400)
+app.use((err, req, res, next) => {
+    if (err.type === "entity.too.large") {
+        return res.status(413).json({ error: "Payload too large (max 50kb)" });
+    }
+    if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+        return res.status(400).json({ error: "Malformed JSON body" });
+    }
+    next(err);
+});
 
 // Starts Server
 const PORT = process.env.PORT || 3000;

@@ -34,8 +34,24 @@ router.post("/api/progression", async (req, res) => {
         return res.status(401).json({ error: "Not authenticated" });
     }
 
+    const { xpGained } = req.body;
+    
+     // Implementation of Iterative Testing 2.31
+    if (typeof xpGained !== "number" || !Number.isFinite(xpGained)) {
+        return res.status(400).json({ error: "xpGained must be a valid number" });
+    }
+
+    // Implementation of Iterative Testing 2.30
+    if (xpGained <= 0) {
+        return res.status(400).json({ error: "xpGained must be greater than 0" });
+    }
+
+    // Implementation of Iterative Testing 2.32
+    if (xpGained > 1000) {
+        return res.status(400).json({ error: "xpGained exceeds the maximum allowed reward (1000)" });
+    }
+
     try {
-        const { xpGained } = req.body;
         const rawData = await fs.readFile(DATA_FILE, "utf-8");
         const db = JSON.parse(rawData);
 

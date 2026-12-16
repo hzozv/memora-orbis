@@ -47,9 +47,48 @@ router.post("/api/tasks", async (req, res) => {
   // Separate TaskTitle from the study context meant for Gemini
   const { title, topic, examBoard, specification, information } = req.body;
 
-  if (!title || !title.trim()) {
-    return res.status(400).json({ error: "TaskTitle is required" });
-  }
+  // Implementation of Iterative Test 2.19
+  if (typeof title !== "string" || !title.trim()) {
+        return res.status(400).json({ error: "Task Title input field is required and must be a string" });
+    }
+    if (title.trim().length > 200) {
+        return res.status(400).json({ error: "Task Title input field must be 200 characters or fewer" });
+    }
+
+  // Implementation of Iterative Test 2.20
+  const optionalFields = [
+        { name: "topic", value: topic, max: 200 },
+        { name: "examBoard", value: examBoard, max: 100 },
+        { name: "information", value: information, max: 2000 }
+    ];
+
+    for (const field of optionalFields) {
+        if (field.value !== undefined && field.value !== null) {
+            if (typeof field.value !== "string") {
+                return res.status(400).json({ error: `${field.name} must be a string` });
+            }
+            if (field.value.trim().length > field.max) {
+                return res.status(400).json({
+                    error: `${field.name} must be ${field.max} characters or fewer`
+                });
+            }
+        }
+    }
+
+    // Implementation of Iterative Test 2.21
+    if (specification !== undefined && specification !== null && specification !== "") {
+        if (typeof specification !== "string") {
+            return res.status(400).json({ error: "Specification must be a string" });
+        }
+        try {
+            const parsedUrl = new URL(specification.trim());
+            if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+                return res.status(400).json({ error: "Specification must use http:// or https://" });
+            }
+        } catch {
+            return res.status(400).json({ error: "Invalid specification URL" });
+        }
+    }
 
   try {
     const rawData = await fs.readFile(DATA_FILE, "utf-8");
