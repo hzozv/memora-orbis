@@ -3,22 +3,22 @@
         <div id="login-view-first">
             <AppBrand />
             <p class="slogan">🎓Master <u>ANYTHING</u> <br> with smart spaced repetition.</p>
-            <button type="button" class="pill-button">
+            <PillComponent>
                 <img src="../assets/quizzes.png" alt="" class="pill-icon" />
                 <span>Practice Quizzes</span>
-            </button>
-            <button type="button" class="pill-button">
+            </PillComponent>
+            <PillComponent>
                 <img src="../assets/flashcards.png" alt="" class="pill-icon" />
                 <span>Interactive Flashcards</span>
-            </button>
-            <button type="button" class="pill-button">
+            </PillComponent>
+            <PillComponent>
                 <img src="../assets/notes.png" alt="" class="pill-icon" />
                 <span>Auto Generated Notes</span>
-            </button>
-            <button type="button" class="pill-button">
+            </PillComponent>
+            <PillComponent>
                 <img src="../assets/exams.png" alt="" class="pill-icon" />
                 <span>Exam Questions</span>
-            </button>
+            </PillComponent>
             <div id="testimonial">
                 <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
                 <p class="quote"><i>"I used to struggle deciding what to study next—the spaced repetition reminders are SO HELPFUL."</i></p>
@@ -39,21 +39,22 @@
 
 <script>
     import AppBrand from "../components/BrandComponent.vue"
+    import PillComponent from "../components/PillComponent.vue"
     export default {
         name: "LoginView",
         components: {
-            AppBrand
+            AppBrand,
+            PillComponent
         }
     };
 </script>
 
 <style scoped>
-
-    .login-view-first {
+    #login-view-first {
         min-height: 100vh;
     }
 
-    .login-view-second {
+    #login-view-second {
         min-height: 100vh;
     }
 
@@ -113,38 +114,6 @@
     .author-role {
         color: #94a3b8;
         font-size: 0.75rem;
-    }
-
-    .pill-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        border-radius: 9999px; 
-        margin-right: 1rem;
-        margin-bottom: 1rem;
-
-
-        background-color: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        color: #cbd5e1;
-
-        font-size: 0.875rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .pill-button:hover {
-        background-color: rgba(255, 255, 255, 0.12);
-        border-color: rgba(255, 255, 255, 0.25);
-        color: #ffffff;
-    }
-
-    .pill-icon {
-        width: 1rem;
-        height: 1rem;
-        opacity: 0.85;
     }
 
     .login-container {
