@@ -1,3 +1,14 @@
+/*
+gemini_service.js was implemented to handle the structured AI study-material that will be generated with @google/genai SDK. 
+Model fallback, error retries (503 & 429), strict JSON schema enforcement 
+(sorting notes by KnowledgeType and OrderLvl before generating quizzes, flashcards, and exam questions), 
+and auto-incremented primary/foreign key mapping (QuizID, FlashcardID, ExamID, NotesID, KnowledgeID, TaskID). 
+
+This satisfies the Analysis requirement by transforming user revision tasks into structured, 
+spaced repetition ready study resources (Difficulty, Stability, Retrievability, LastReviewed, NextReview), 
+and connects to the Design module with the ERD schemas of quizzes, flashcards, examQuestions, notes, and content tables. 
+*/
+
 // TODO - COMPLETE SETTINGS AND GRAB INFO ABOUT HOW MANY SUB ITEMS TO GENERATE
 
 // Getting Structured Data from Gemini: https://youtu.be/pLOrQuReDeQ?si=K28hD88xGpVJSP1p

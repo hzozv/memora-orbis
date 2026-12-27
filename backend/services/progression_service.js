@@ -1,3 +1,13 @@
+/* 
+progression.js was implemented to handle GET /api/progression and POST /api/progression with strict numeric/range validation 
+for xpGained (400 for non-numbers, <= 0, or > 1000), automatic user record initialisation via getOrCreateUser, 
+authentication checks (401), and persistence to data.json with error handling (404, 500). 
+
+This satisfies the Analysis requirement for gamified studying, validated XP progression, and connects to the Design module 
+for the ProgressionComponent.vue progress bar wireframe and the users table schema (currentLvl, currentXp, currentMaxXp, 
+totalXp, overflowedXp) from the entity relationship diagram. 
+*/
+
 const express = require("express");
 const fs = require("fs").promises;
 const path = require("path");
@@ -14,7 +24,13 @@ router.get("/api/progression", async (req, res) => {
     }
 
     try {
-        const user = await getOrCreateUser(req.user.id);
+        const rawData = await fs.readFile(DATA_FILE, "utf-8");
+        const db = JSON.parse(rawData);
+        const existingCount = (db.users || []).length;
+        const user = getOrCreateUser(db, req.user.id);
+        if (db.users.length > existingCount) {
+            await fs.writeFile(DATA_FILE, JSON.stringify(db, null, 2), "utf-8");
+        }
         return res.status(200).json({
             currentLvl: user.currentLvl ?? 1,
             currentXp: user.currentXp ?? 0,
@@ -36,17 +52,17 @@ router.post("/api/progression", async (req, res) => {
 
     const { xpGained } = req.body;
     
-     // Implementation of Iterative Testing 2.31
+     // Implementation of Iterative Testing 2.30
     if (typeof xpGained !== "number" || !Number.isFinite(xpGained)) {
         return res.status(400).json({ error: "xpGained must be a valid number" });
     }
 
-    // Implementation of Iterative Testing 2.30
+    // Implementation of Iterative Testing 2.29
     if (xpGained <= 0) {
         return res.status(400).json({ error: "xpGained must be greater than 0" });
     }
 
-    // Implementation of Iterative Testing 2.32
+    // Implementation of Iterative Testing 2.31
     if (xpGained > 1000) {
         return res.status(400).json({ error: "xpGained exceeds the maximum allowed reward (1000)" });
     }

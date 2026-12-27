@@ -52,7 +52,7 @@ app.use("/", taskRoutes);
 app.use("/", streakRoutes);
 app.use("/", progressionRoutes);
 
-// Implementing of Iteration Test 2.41
+// Implementing of Iteration Test 2.40
 // Handle oversized payloads (413) and malformed JSON syntax (400)
 app.use((err, req, res, next) => {
     if (err.type === "entity.too.large") {

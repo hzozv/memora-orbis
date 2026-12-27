@@ -1,3 +1,14 @@
+/*
+streak.js was implemented to handle GET /api/streak and POST /api/streak/checkin with authentication checks (401), 
+initialising users with getOrCreateUser, calculating streaks through the difference in days 
+(resetting currentStreak after missed days, incrementing on consecutive days, and tracking longestStreak), 
+and persistence to data.json with error handling (500). 
+
+This satisfies the Analysis requirement by motivating consistent daily revision through gamification, 
+and connects to the Design module through the Dashboard Streak indicator wireframe and the users table schema 
+(currentStreak, longestStreak, lastActiveDate) from the entity relationship diagram.
+*/
+
 const express = require("express");
 const fs = require("fs").promises;
 const path = require("path");
@@ -23,15 +34,17 @@ router.get("/api/streak", async (req, res) => {
         // Calculating difference between today and last active date
         // Case 1: User has a record
         if (userRecord) {
-            const lastActiveDateString = userRecord.lastActiveDate;
-            const lastActiveDateObject = new Date(`${lastActiveDateString}T00:00:00Z`);
-            const todayString = new Date().toISOString().split("T")[0];
-            const todayObject = new Date(`${todayString}T00:00:00Z`);
-            const difference = Math.round((todayObject - lastActiveDateObject) / 86400000);
-            
-            if (difference > 1) {
-                userRecord.currentStreak = 0;
-                await fs.writeFile(DATA_FILE, JSON.stringify(db, null, 2), "utf-8");
+            if (userRecord.lastActiveDate) {
+                const lastActiveDateString = userRecord.lastActiveDate;
+                const lastActiveDateObject = new Date(`${lastActiveDateString}T00:00:00Z`);
+                const todayString = new Date().toISOString().split("T")[0];
+                const todayObject = new Date(`${todayString}T00:00:00Z`);
+                const difference = Math.round((todayObject - lastActiveDateObject) / 86400000);
+                
+                if (difference > 1) {
+                    userRecord.currentStreak = 0;
+                    await fs.writeFile(DATA_FILE, JSON.stringify(db, null, 2), "utf-8");
+                }
             }
             return res.status(200).json(userRecord);
 
