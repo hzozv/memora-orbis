@@ -29,7 +29,7 @@ async function generateWithFallback(promptConfig) {
       try {
         return await ai.models.generateContent({
           model,
-          ...promptConfig
+          ...promptConfig,
         });
       } catch (err) {
         const isTransient = err.status === 503 || err.status === 429;
@@ -41,11 +41,14 @@ async function generateWithFallback(promptConfig) {
     }
   }
 
-  throw new Error("All Gemini models are temporarily busy. Please try again in a moment.");
+  throw new Error(
+    "All Gemini models are temporarily busy. Please try again in a moment.",
+  );
 }
 
 async function generateStudyMaterials(geminiContext, existingDb) {
-  const { TaskID, TaskTitle, topic, examBoard, specification, information } = geminiContext;
+  const { TaskID, TaskTitle, topic, examBoard, specification, information } =
+    geminiContext;
   const today = new Date().toISOString().split("T")[0];
 
   const prompt = `
@@ -111,10 +114,10 @@ async function generateStudyMaterials(geminiContext, existingDb) {
                 Question: { type: Type.STRING },
                 Options: { type: Type.ARRAY, items: { type: Type.STRING } },
                 CorrectAns: { type: Type.INTEGER },
-                Hint: { type: Type.STRING }
+                Hint: { type: Type.STRING },
               },
-              required: ["Question", "Options", "CorrectAns", "Hint"]
-            }
+              required: ["Question", "Options", "CorrectAns", "Hint"],
+            },
           },
           flashcards: {
             type: Type.ARRAY,
@@ -122,10 +125,10 @@ async function generateStudyMaterials(geminiContext, existingDb) {
               type: Type.OBJECT,
               properties: {
                 Question: { type: Type.STRING },
-                CorrectAns: { type: Type.STRING }
+                CorrectAns: { type: Type.STRING },
               },
-              required: ["Question", "CorrectAns"]
-            }
+              required: ["Question", "CorrectAns"],
+            },
           },
           examQuestions: {
             type: Type.ARRAY,
@@ -134,10 +137,10 @@ async function generateStudyMaterials(geminiContext, existingDb) {
               properties: {
                 Question: { type: Type.STRING },
                 CorrectAns: { type: Type.STRING },
-                Hint: { type: Type.STRING }
+                Hint: { type: Type.STRING },
               },
-              required: ["Question", "CorrectAns", "Hint"]
-            }
+              required: ["Question", "CorrectAns", "Hint"],
+            },
           },
           notes: {
             type: Type.OBJECT,
@@ -153,18 +156,24 @@ async function generateStudyMaterials(geminiContext, existingDb) {
                     OrderLvl: { type: Type.STRING },
                     Knowledge: { type: Type.STRING },
                     Question: { type: Type.STRING },
-                    Content: { type: Type.STRING }
+                    Content: { type: Type.STRING },
                   },
-                  required: ["KnowledgeType", "OrderLvl", "Knowledge", "Question", "Content"]
-                }
-              }
+                  required: [
+                    "KnowledgeType",
+                    "OrderLvl",
+                    "Knowledge",
+                    "Question",
+                    "Content",
+                  ],
+                },
+              },
             },
-            required: ["Title", "Summary", "contentBlocks"]
-          }
+            required: ["Title", "Summary", "contentBlocks"],
+          },
         },
-        required: ["quizzes", "flashcards", "examQuestions", "notes"]
-      }
-    }
+        required: ["quizzes", "flashcards", "examQuestions", "notes"],
+      },
+    },
   });
 
   if (!response || !response.text) {
@@ -201,7 +210,7 @@ async function generateStudyMaterials(geminiContext, existingDb) {
     Question: q.Question,
     Options: q.Options,
     CorrectAns: q.CorrectAns,
-    Hint: q.Hint
+    Hint: q.Hint,
   }));
 
   const formattedFlashcards = (geminiResponse.flashcards || []).map((f) => ({
@@ -213,33 +222,35 @@ async function generateStudyMaterials(geminiContext, existingDb) {
     LastReviewed: today,
     NextReview: today,
     Question: f.Question,
-    CorrectAns: f.CorrectAns
+    CorrectAns: f.CorrectAns,
   }));
 
-  const formattedExamQuestions = (geminiResponse.examQuestions || []).map((e) => ({
-    ExamID: nextExamId++,
-    TaskID,
-    Difficulty: 5,
-    Stability: 0.0,
-    Retrievability: 1.0,
-    LastReviewed: today,
-    NextReview: today,
-    Question: e.Question,
-    CorrectAns: e.CorrectAns,
-    Hint: e.Hint
-  }));
+  const formattedExamQuestions = (geminiResponse.examQuestions || []).map(
+    (e) => ({
+      ExamID: nextExamId++,
+      TaskID,
+      Difficulty: 5,
+      Stability: 0.0,
+      Retrievability: 1.0,
+      LastReviewed: today,
+      NextReview: today,
+      Question: e.Question,
+      CorrectAns: e.CorrectAns,
+      Hint: e.Hint,
+    }),
+  );
 
   const notesData = geminiResponse.notes || {
     Title: TaskTitle,
     Summary: "",
-    contentBlocks: []
+    contentBlocks: [],
   };
 
   const formattedNote = {
     NotesID: nextNotesId,
     TaskID,
     Title: notesData.Title,
-    Summary: notesData.Summary
+    Summary: notesData.Summary,
   };
 
   const formattedContent = (notesData.contentBlocks || []).map((c) => ({
@@ -249,7 +260,7 @@ async function generateStudyMaterials(geminiContext, existingDb) {
     OrderLvl: c.OrderLvl,
     Knowledge: c.Knowledge,
     Question: c.Question,
-    Content: c.Content
+    Content: c.Content,
   }));
 
   return {
@@ -257,9 +268,8 @@ async function generateStudyMaterials(geminiContext, existingDb) {
     flashcards: formattedFlashcards,
     examQuestions: formattedExamQuestions,
     note: formattedNote,
-    content: formattedContent
+    content: formattedContent,
   };
 }
 
 module.exports = { generateStudyMaterials };
-

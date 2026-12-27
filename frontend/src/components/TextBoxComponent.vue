@@ -8,64 +8,64 @@ This satisfies the Analysis requirement by allowing users to type answers during
 and connects to the Design module with the Flashcards wireframe and consistent card styling.
 -->
 
-<template> 
-    <BoxComponent class="flashcard-answer-box">
-            <textarea
-            v-model="answer"
-            type="text"
-            :placeholder=placeholder
-            rows="2"
-            class="flashcard-answer-box-input"
-            />
-    </BoxComponent>
+<template>
+  <BoxComponent class="flashcard-answer-box">
+    <textarea
+      v-model="answer"
+      type="text"
+      :placeholder="placeholder"
+      rows="2"
+      class="flashcard-answer-box-input"
+    />
+  </BoxComponent>
 </template>
 
 <script>
 import BoxComponent from "../components/BoxComponent.vue";
 export default {
-    name: "TextBox",
-    data() {
-        return {
-            answer: ""
-        }
+  name: "TextBox",
+  data() {
+    return {
+      answer: "",
+    };
+  },
+  components: {
+    BoxComponent,
+  },
+  props: {
+    placeholder: {
+      type: String,
+      default: "Input Text",
     },
-    components: {
-        BoxComponent
-    },
-    props: {
-        placeholder: {
-            type: String,
-            default: "Input Text"
-        }
-    }
-}
+  },
+};
 </script>
 
 <style>
 .flashcard-answer-box {
-    background-color: #e5e7eb;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: #e5e7eb;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-
 .flashcard-answer-box:focus-within {
-    border-color: black;
-    box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.15);
+  border-color: black;
+  box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.15);
 }
 
 .flashcard-answer-box-input {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: inherit;
-    font-size: 1.25rem;
-    text-align: center;
-    line-height: 1.4;
-
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .flashcard-answer-box-input::placeholder {
-    color: #374151;
+  color: #374151;
 }
 </style>

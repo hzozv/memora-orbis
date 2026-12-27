@@ -8,16 +8,16 @@ function createDefaultUserRecord(userId) {
     currentXp: 0,
     currentMaxXp: 20,
     totalXp: 0,
-    overflowedXp: 0
+    overflowedXp: 0,
   };
 }
 
 function getOrCreateUser(db, userId) {
-    let userRecord = (db.users || []).find((user) => user.UserID === userId);
+  let userRecord = (db.users || []).find((user) => user.UserID === userId);
 
-    if (!userRecord) {
-        userRecord = createDefaultUserRecord(userId);
-        db.users.push(userRecord);
+  if (!userRecord) {
+    userRecord = createDefaultUserRecord(userId);
+    db.users.push(userRecord);
   }
 
   return userRecord;

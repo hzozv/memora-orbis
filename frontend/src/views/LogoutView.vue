@@ -1,3 +1,1 @@
-<template>
-This is LogoutView.vue
-</template>
+<template>This is LogoutView.vue</template>

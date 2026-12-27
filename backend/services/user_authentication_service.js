@@ -36,13 +36,11 @@ passport.use(
         }
 
         return done(null, profile);
-      }
-
-      catch (error) {
+      } catch (error) {
         return done(error, null);
       }
-    }
-  )
+    },
+  ),
 );
 
 passport.serializeUser((user, done) => done(null, user));
@@ -52,7 +50,7 @@ passport.deserializeUser((user, done) => done(null, user));
 // Redirects user to Google's official login and consent screen.
 router.get(
   "/auth/google",
-  passport.authenticate("google", { scope: ["profile", "email"] })
+  passport.authenticate("google", { scope: ["profile", "email"] }),
 );
 
 // Google redirects here after sign-in => sends user back to Vue on port 8080
@@ -63,7 +61,7 @@ router.get(
   }),
   (req, res) => {
     res.redirect("http://localhost:8080/dashboard");
-  }
+  },
 );
 
 // Lets Vue ask Express who is currently logged in

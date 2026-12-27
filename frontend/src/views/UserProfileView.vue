@@ -1,3 +1,1 @@
-<template>
-THis is UserProfileView.vue
-</template>
+<template>THis is UserProfileView.vue</template>

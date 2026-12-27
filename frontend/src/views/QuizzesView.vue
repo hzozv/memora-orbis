@@ -1,3 +1,1 @@
-<template>
-   This is QuizzesView.vue
-</template>
+<template>This is QuizzesView.vue</template>

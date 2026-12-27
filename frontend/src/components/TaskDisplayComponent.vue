@@ -22,7 +22,11 @@ and the taskItems schema from the entity relationship diagram.
 
       <BoxComponent class="box inner-box icy-box">
         <h3 class="inner-header">
-          {{ currentTask ? currentTask.TaskTitle : "No tasks yet — add one to get started!" }}
+          {{
+            currentTask
+              ? currentTask.TaskTitle
+              : "No tasks yet — add one to get started!"
+          }}
         </h3>
         <ButtonComponent id="complete-btn">
           <h3>Complete</h3>
@@ -98,7 +102,9 @@ and the taskItems schema from the entity relationship diagram.
             <ButtonComponent id="create-task-btn" @click="saveTask">
               {{ isSaving ? "Generating..." : "Create" }}
             </ButtonComponent>
-            <ButtonComponent id="cancel-btn" @click="closeModal">Cancel</ButtonComponent>
+            <ButtonComponent id="cancel-btn" @click="closeModal"
+              >Cancel</ButtonComponent
+            >
           </div>
         </BoxComponent>
       </div>
@@ -114,7 +120,7 @@ export default {
   name: "TaskDisplayComponent",
   components: {
     BoxComponent,
-    ButtonComponent
+    ButtonComponent,
   },
   data() {
     return {
@@ -127,7 +133,7 @@ export default {
       specification: "",
       information: "",
       tasks: [],
-      currentTaskIndex: 0
+      currentTaskIndex: 0,
     };
   },
   computed: {
@@ -136,7 +142,7 @@ export default {
         return null;
       }
       return this.tasks[this.currentTaskIndex] || this.tasks[0];
-    }
+    },
   },
   async mounted() {
     await this.fetchTasks();
@@ -171,7 +177,7 @@ export default {
     async fetchTasks() {
       try {
         const response = await fetch("http://localhost:3000/api/tasks", {
-          credentials: "include"
+          credentials: "include",
         });
         if (!response.ok) throw new Error("Failed to load tasks");
         this.tasks = await response.json();
@@ -193,7 +199,7 @@ export default {
         const response = await fetch("http://localhost:3000/api/tasks", {
           method: "POST",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
           credentials: "include",
           body: JSON.stringify({
@@ -201,8 +207,8 @@ export default {
             topic: this.topic,
             examBoard: this.examBoard,
             specification: this.specification,
-            information: this.information
-          })
+            information: this.information,
+          }),
         });
 
         if (!response.ok) {
@@ -223,14 +229,14 @@ export default {
       } finally {
         this.isSaving = false;
       }
-    }
-  }
+    },
+  },
 };
 </script>
 
 <style scoped>
 .inner-box {
-    padding-top: 1rem;
+  padding-top: 1rem;
 }
 .flex-box {
   display: flex;
@@ -289,7 +295,9 @@ export default {
 
 .modal-enter-active .modal-card,
 .modal-leave-active .modal-card {
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .modal-enter-from .modal-card,

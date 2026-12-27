@@ -14,33 +14,33 @@ and connects to the Design module through the wireframe and the user’s display
 </template>
 
 <script>
-  import BoxComponent from "./BoxComponent.vue";
+import BoxComponent from "./BoxComponent.vue";
 
-  export default {
-    name: "GreetMsgComponent",
-    components: {
-      BoxComponent
-    },
-    data() {
-      return {
-        user: null
-      };
-    },
-    async mounted() {
-      try {
-        const response = await fetch("http://localhost:3000/api/me", {
-          credentials: "include"
-        });
-        const data = await response.json();
+export default {
+  name: "GreetMsgComponent",
+  components: {
+    BoxComponent,
+  },
+  data() {
+    return {
+      user: null,
+    };
+  },
+  async mounted() {
+    try {
+      const response = await fetch("http://localhost:3000/api/me", {
+        credentials: "include",
+      });
+      const data = await response.json();
 
-        if (data.authenticated) {
-          this.user = data.user;
-        } else {
-          this.$router.push("/login");
-        }
-      } catch (error) {
-        console.error("Failed to fetch user:", error);
+      if (data.authenticated) {
+        this.user = data.user;
+      } else {
+        this.$router.push("/login");
       }
+    } catch (error) {
+      console.error("Failed to fetch user:", error);
     }
-  };
+  },
+};
 </script>

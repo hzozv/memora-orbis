@@ -9,7 +9,7 @@ require("dotenv").config(); // Reads .dotenv file
 const express = require("express"); // Backend Web Framework
 const cors = require("cors"); // Communicate between frontend and backend
 const session = require("express-session"); // Lets backend remember a user acorss multiple HTTP requests
-const passport = require("passport"); // Authentication middleware that verifies a user when they log in 
+const passport = require("passport"); // Authentication middleware that verifies a user when they log in
 
 const app = express(); // Create express instance
 
@@ -18,10 +18,10 @@ app.use(
   cors({
     origin: "http://localhost:8080",
     credentials: true,
-  })
+  }),
 );
 
-app.use(express.json({limit: "50kb"})); // Auto parse incoming requests
+app.use(express.json({ limit: "50kb" })); // Auto parse incoming requests
 
 // Session & Passport middleware (must come BEFORE routes)
 app.use(
@@ -29,7 +29,7 @@ app.use(
     secret: process.env.SESSION_SECRET, // Read from .env, prevents tampering
     resave: false, // Prevents Express from re-saving the session to memory on every single request if nothing in the session changed
     saveUninitialized: false, // Prevents express from creating empty session cookies for visitors who haven't logged in yet
-  })
+  }),
 );
 
 // Sets up Passport on every incoming request
@@ -41,27 +41,29 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 // Services / Routes
-const authRoutes = require("./services/user_authentication_service.js"); 
-const taskRoutes = require("./services/task_service.js"); 
+const authRoutes = require("./services/user_authentication_service.js");
+const taskRoutes = require("./services/task_service.js");
 const streakRoutes = require("./services/streak_service.js");
 const progressionRoutes = require("./services/progression_service.js");
+const flashcardRoutes = require("./services/flashcards_service.js");
 
 // Mounts all routes onto the root path (/)
 app.use("/", authRoutes);
 app.use("/", taskRoutes);
 app.use("/", streakRoutes);
 app.use("/", progressionRoutes);
+app.use("/", flashcardRoutes);
 
 // Implementing of Iteration Test 2.40
 // Handle oversized payloads (413) and malformed JSON syntax (400)
 app.use((err, req, res, next) => {
-    if (err.type === "entity.too.large") {
-        return res.status(413).json({ error: "Payload too large (max 50kb)" });
-    }
-    if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
-        return res.status(400).json({ error: "Malformed JSON body" });
-    }
-    next(err);
+  if (err.type === "entity.too.large") {
+    return res.status(413).json({ error: "Payload too large (max 50kb)" });
+  }
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({ error: "Malformed JSON body" });
+  }
+  next(err);
 });
 
 // Starts Server

@@ -7,7 +7,7 @@ and visual consistency across all routes (except ‘/login’).
 <template>
   <div class="app-layout">
     <AppSideBar v-if="$route.path !== '/login'" />
-    
+
     <BackgroundComponent v-if="$route.path !== '/login'">
       <main class="main-content">
         <router-view />
@@ -22,40 +22,46 @@ and visual consistency across all routes (except ‘/login’).
 </template>
 
 <script>
-  import AppSideBar from "./components/SidebarComponent.vue";
-  import BackgroundComponent from "./components/BackgroundComponent.vue";
+import AppSideBar from "./components/SidebarComponent.vue";
+import BackgroundComponent from "./components/BackgroundComponent.vue";
 
-  export default {
-    name: "App",
-    components: {
-      AppSideBar,
-      BackgroundComponent
-    }
-  };
+export default {
+  name: "App",
+  components: {
+    AppSideBar,
+    BackgroundComponent,
+  },
+};
 </script>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
-  html, body {
-    margin: 0;
-    padding: 0;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
 
-  #app {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-    letter-spacing: -0.02em;
-    margin: 0;
-    padding: 0;
-  }
+#app {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+  padding: 0;
+}
 
-  .main-content {
-    grid-column: 2;
-  }
+.main-content {
+  grid-column: 2;
+}
 
-  /*
+/*
   * {
   outline: 1px solid red !important;
 }*/
-  
 </style>

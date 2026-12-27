@@ -14,7 +14,7 @@ and connects to the Design module through the button wireframes and colour palet
 
 <script>
 export default {
-  name: "ButtonComponent"
+  name: "ButtonComponent",
 };
 </script>
 
@@ -23,14 +23,17 @@ export default {
   width: fit-content;
   border-radius: 0.5rem;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.03);
   text-align: center;
   cursor: pointer;
-  transition: filter 0.15s ease, transform 0.15s ease;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
 }
 
 .rounded-button:hover {
   filter: brightness(0.96);
 }
-
 </style>

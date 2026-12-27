@@ -1,3 +1,1 @@
-<template>
-This is SettingsView.vue
-</template>
+<template>This is SettingsView.vue</template>
