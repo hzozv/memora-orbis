@@ -2,7 +2,7 @@
 FlashcardDisplayComponent.vue was implemented to display the current flashcard prompt, card counter (currentNo out of maxNo), 
 and scores (correctNo and incorrectNo). Unlike other components developed in Sprint 2 (e.g. ProgressionComponent, StreakComponent), 
 information or defaults will be passed using Vue props 
-(e.g. :title="currentFlashcard ? currentFlashcard.question : 'No flashcards for current tasks'" from the parent view). 
+(e.g. :title="currentFlashcard ? currentFlashcard.Question : 'No flashcards for current tasks'" from the parent view). 
 It is styled using BoxComponent and PillComponent.
 
 This satisfies the Analysis requirement by providing clear visual feedback and progress tracking during flashcard sessions, 

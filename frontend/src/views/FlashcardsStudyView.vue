@@ -33,7 +33,7 @@
   </div>
 </template>
 
-<script scoped>
+<script>
 import SectionHeader from "../components/SectionHeaderComponent.vue";
 import FlashcardDisplay from "../components/FlashcardDisplayComponent.vue";
 import TextBox from "../components/TextBoxComponent.vue";
@@ -42,6 +42,12 @@ import HintButton from "../components/HintButtonComponent.vue";
 import NavigationButton from "../components/NavigationButtonComponent.vue";
 export default {
   name: "FlashcardsView",
+  props: {
+    taskId: {
+      type: [Number, String],
+      default: null,
+    },
+  },
   components: {
     SectionHeader,
     FlashcardDisplay,
@@ -61,18 +67,29 @@ export default {
     };
   },
   computed: {
+    activeTaskId() {
+      const id = this.taskId ?? this.$route?.query?.taskId;
+      return id !== null && id !== undefined && id !== "" ? Number(id) : null;
+    },
     displayedFlashcards() {
-      if (this.maxFlashcards && this.maxFlashcards > 0) {
-        return this.flashcards.slice(0, this.maxFlashcards);
+      let cards = this.flashcards;
+
+      // Filter to only the current task's flashcards
+      if (this.activeTaskId !== null) {
+        cards = cards.filter((card) => card.TaskID === this.activeTaskId);
       }
-      return this.flashcards;
+
+      if (this.maxFlashcards && this.maxFlashcards > 0) {
+        return cards.slice(0, this.maxFlashcards);
+      }
+      return cards;
     },
     currentFlashcard() {
       return this.displayedFlashcards[this.currentIndex] || null;
     },
   },
   async mounted() {
-    this.fetchFlashcards();
+    await this.fetchFlashcards();
   },
   methods: {
     prevCard() {
@@ -103,7 +120,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 .flashcards {
   display: flex;
   flex-direction: column;

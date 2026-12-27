@@ -13,9 +13,9 @@ for the fixed left-hand navigation sidebar wireframe and colour palette.
     <nav class="nav-links">
       <!-- Audo adds ".router-link-active" when clicked -->
       <router-link to="/dashboard" id="dashboard-btn">Dashboard</router-link>
-      <router-link to="/flashcards">Flashcards</router-link>
-      <router-link to="/quizzes">Quizzes</router-link>
-      <router-link to="/examquestions">Exam Questions</router-link>
+      <router-link to="/flashcards-manage">Flashcards</router-link>
+      <router-link to="/quizzes-manage">Quizzes</router-link>
+      <router-link to="/examquestions-manage">Exam Questions</router-link>
       <router-link to="/notes">Notes</router-link>
       <router-link to="/settings">Settings</router-link>
     </nav>
