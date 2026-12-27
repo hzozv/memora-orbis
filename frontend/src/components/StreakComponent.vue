@@ -1,3 +1,14 @@
+<!--
+StreakComponent.vue was implemented to fetch the user's current streak from GET /api/streak, 
+trigger a daily check-in via POST /api/streak/checkin (credentials: "include"), and creating a 7-day visual tracker 
+(weekDays) that dynamically connects consecutive completed days using pill-shaped styling (.start, .middle, .end, .single) 
+and with error handling. 
+
+This satisfies the Analysis requirement for motivating consistent daily revision through gamification, 
+and connects to the Design module for the Dashboard Daily Streak card wireframe and the currentStreak attribute in the users 
+table schema from the entity relationship diagram. 
+-->
+
 <template>
     <BoxComponent id="daily-streak" class="white-box outer-box">
         <h3>Daily Streak</h3>

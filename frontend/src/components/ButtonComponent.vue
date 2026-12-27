@@ -1,3 +1,11 @@
+<!--
+ButtonComponent.vue was implemented to handle reusable, accessible action buttons (type="button") using Vue's <slot></slot> 
+to inject labels dynamically. The buttons have rounded borders, subtle shadows, and become brighter when hovered over. 
+
+This satisfies the Analysis requirement through aiding in creating visually consistent, interactive UI controls across views, 
+and connects to the Design module through the button wireframes and colour palette. 
+-->
+
 <template>
   <button type="button" class="rounded-button">
     <slot></slot>

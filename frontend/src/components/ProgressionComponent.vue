@@ -1,3 +1,12 @@
+<!--
+ProgressionComponent.vue was implemented to fetch the authenticated user's gamification stats from GET /api/progression 
+(credentials: "include"), display the current level, current xp, total XP, and remaining XP needed for the next level. 
+The values are bound dynamically to an HTML <progress> bar inside a nested BoxComponent. 
+
+This satisfies the Analysis requirement for gamified study tracking, and connects to the Design module for the Dashboard Progression
+card wireframe and the users table schema from the entity relationship diagram.
+-->
+
 <template>
 <BoxComponent class="white-box outer-box">
     <h3>Progression</h3>

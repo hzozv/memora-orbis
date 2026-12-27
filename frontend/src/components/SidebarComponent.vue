@@ -1,3 +1,11 @@
+<!--
+SidebarComponent.vue was implemented to handle global navigation between the main view pages 
+(DashboardView.vue, FlashcardsView.vue, QuizzesView.vue, ExamQuestionsView.vue, NotesView.vue, and SettingsView.vue), 
+and the active route highlighting via Vue Router's .router-link-active state.
+This satisfies the Analysis requirement for intuitive movement across views and connects to the Design module 
+for the fixed left-hand navigation sidebar wireframe and colour palette.
+-->
+
 <template>
     <aside class="sidebar">
         <AppBrand class="app-brand"/>
@@ -83,5 +91,3 @@
     gap: 0.625rem;
   }
 </style>
-
-

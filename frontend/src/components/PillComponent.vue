@@ -17,8 +17,7 @@ export default {
         gap: 0.5rem;
         padding: 0.5rem 1rem;
         border-radius: 9999px; 
-        margin-right: 1rem;
-        margin-bottom: 1rem;
+        
 
 
         background-color: rgba(255, 255, 255, 0.06);

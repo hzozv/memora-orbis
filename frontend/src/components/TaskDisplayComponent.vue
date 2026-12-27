@@ -1,3 +1,14 @@
+<!--
+TaskDisplayComponent.vue was implemented to fetch and display the user's current revision task from GET /api/tasks, 
+shuffle between the user’s available tasks randomly, and manage the modal pop-up handled with a v-if.  
+(POST /api/tasks contains optional topic, exam board, specification, context fields, input validation, loading state, 
+and error handling). 
+
+This satisfies the Analysis requirement for creating, viewing, and managing personalised revision tasks from the dashboard, 
+and connects to the Design module through the Dashboard Current Task card, Add Task Modal wireframes, 
+and the taskItems schema from the entity relationship diagram. 
+-->
+
 <template>
   <div class="current-task-wrapper">
     <!-- Main Section -->

@@ -1,4 +1,9 @@
-<!-- App.vue -->
+<!-- 
+App.vue was implemented to handle and render the persistent navigation of SidebarComponent.vue based on the active route 
+(e.g. $route.path !== ‘/login’) and text styling. 
+This satisfies the Analysis requirement for clean navigation and connects to the Design module for the overall page layout grid 
+and visual consistency across all routes (except ‘/login’).
+-->
 <template>
   <div class="app-layout">
     <AppSideBar v-if="$route.path !== '/login'" />
@@ -51,6 +56,6 @@
   /*
   * {
   outline: 1px solid red !important;
-}
-  */
+}*/
+  
 </style>

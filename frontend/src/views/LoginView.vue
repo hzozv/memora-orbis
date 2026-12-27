@@ -50,6 +50,12 @@
 </script>
 
 <style scoped>
+
+    .pill {
+        margin-right: 1rem;
+        margin-bottom: 1rem;
+    }
+    
     #login-view-first {
         min-height: 100vh;
     }

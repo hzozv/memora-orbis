@@ -1,3 +1,10 @@
+<!--
+BoxComponent.vue was implemented to create and handle reusable card containers via Vue's <slot></slot> for wrapping nested content. 
+The boxes have rounded borders, padding, subtle shadows, and color / layout modifiers for commonly used options.  
+
+This satisfies the Analysis requirement through aiding in creating visually consistent UI components across views, 
+and connects to the Design module through dashboard card wireframes and the spacing / color palettes of wrappers. 
+-->
 <template>
     <div class="rounded-box">
         <slot></slot>
