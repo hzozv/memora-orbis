@@ -9,14 +9,13 @@ spaced repetition ready study resources (Difficulty, Stability, Retrievability, 
 and connects to the Design module with the ERD schemas of quizzes, flashcards, examQuestions, notes, and content tables. 
 */
 
-// TODO - COMPLETE SETTINGS AND GRAB INFO ABOUT HOW MANY SUB ITEMS TO GENERATE
-
 // Getting Structured Data from Gemini: https://youtu.be/pLOrQuReDeQ?si=K28hD88xGpVJSP1p
 // GoogleGenAI Documentation: https://googleapis.github.io/js-genai/release_docs/index.html
 // GoogleGenAI SDK Examples: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview?authuser=3
 // Calling generateContent in Node.js Backend (Legacy SDK): https://youtu.be/Z8F6FvMrN4o?si=0fcnJiPh50JHkCNI
 
 const { GoogleGenAI, Type } = require("@google/genai"); // Current SDK
+const { DEFAULT_SETTINGS } = require("./user_service"); // Setttings for sub-item generation
 
 // Automatically reads GEMINI_API_KEY from .env
 const ai = new GoogleGenAI({});
@@ -46,9 +45,13 @@ async function generateWithFallback(promptConfig) {
   );
 }
 
-async function generateStudyMaterials(geminiContext, existingDb) {
+async function generateStudyMaterials(geminiContext, existingDb, userSettings={}) {
   const { TaskID, TaskTitle, topic, examBoard, specification, information } =
     geminiContext;
+  const { maxQuizGenerateLimit, maxCardGenerateLimit, maxExamGenerateLimit } = {
+    ...DEFAULT_SETTINGS,
+    ...userSettings,
+  };
   const today = new Date().toISOString().split("T")[0];
 
   const prompt = `
@@ -70,9 +73,9 @@ async function generateStudyMaterials(geminiContext, existingDb) {
 - Set "OrderLvl" strictly to "Lower-order", "Mid-order", or "Higher-order" (note: Procedural knowledge only uses "Lower-order" or "Mid-order").
 
         After sorting the knowledge into structured content blocks inside "notes", use that sorted knowledge to generate:
-1. 5 multiple-choice quizzes: each with 4 distinct "Options" and "CorrectAns" set to the 0-based integer index (0, 1, 2, or 3) of the correct option.
-2. 5 flashcards: concise recall prompts ("Question") and clear answers ("CorrectAns").
-3. 3 exam-style questions: realistic exam questions ("Question"), mark-scheme style answers ("CorrectAns"), and a helpful "Hint".
+1. ${maxQuizGenerateLimit} multiple-choice quizzes: each with 4 distinct "Options" and "CorrectAns" set to the 0-based integer index (0, 1, 2, or 3) of the correct option.
+2. ${maxCardGenerateLimit} flashcards: concise recall prompts ("Question") and clear answers ("CorrectAns").
+3. ${maxExamGenerateLimit} exam-style questions: realistic exam questions ("Question"), mark-scheme style answers ("CorrectAns"), and a helpful "Hint".
 4. Structured revision "notes" with a "Title", overall "Summary", and the sorted "contentBlocks".
         </instructions>
 
@@ -126,8 +129,9 @@ async function generateStudyMaterials(geminiContext, existingDb) {
               properties: {
                 Question: { type: Type.STRING },
                 CorrectAns: { type: Type.STRING },
+                Hint: { type: Type.STRING },
               },
-              required: ["Question", "CorrectAns"],
+              required: ["Question", "CorrectAns", "Hint"],
             },
           },
           examQuestions: {
@@ -223,6 +227,7 @@ async function generateStudyMaterials(geminiContext, existingDb) {
     NextReview: today,
     Question: f.Question,
     CorrectAns: f.CorrectAns,
+    Hint: f.Hint,
   }));
 
   const formattedExamQuestions = (geminiResponse.examQuestions || []).map(

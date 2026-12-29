@@ -18,7 +18,8 @@ primary/foreign key schema (TaskID, UserID, TaskTitle, Stability, LastReviewed, 
 const express = require("express"); // Backend Web Framework
 const fs = require("fs").promises; // Node's Built-in file system
 const path = require("path"); // Node's Built-in path helper
-const { generateStudyMaterials } = require("./gemini_service"); // Exported service
+const { generateStudyMaterials } = require("./gemini_service"); 
+const { getOrCreateUser } = require("./user_service");
 
 const router = express.Router();
 
@@ -120,6 +121,7 @@ router.post("/api/tasks", async (req, res) => {
     const db = JSON.parse(rawData);
 
     // Ensure all collections exist in data.json
+    db.users = Array.isArray(db.users) ? db.users : [];
     db.taskItems = Array.isArray(db.taskItems) ? db.taskItems : [];
     db.quizzes = Array.isArray(db.quizzes) ? db.quizzes : [];
     db.flashcards = Array.isArray(db.flashcards) ? db.flashcards : [];
@@ -157,7 +159,8 @@ router.post("/api/tasks", async (req, res) => {
     };
 
     // Generate all study materials from Gemini
-    const generated = await generateStudyMaterials(geminiContext, db);
+    const user = getOrCreateUser(db, req.user.id);
+    const generated = await generateStudyMaterials(geminiContext, db, user.settings);
 
     // Save the new task and all generated child records to data.json
     db.taskItems.push(newTask);

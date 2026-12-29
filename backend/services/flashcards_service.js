@@ -27,10 +27,30 @@ router.get("/api/flashcards", async (req, res) => {
         .map((task) => task.TaskID),
     );
 
-    // Return only flashcards linked to those tasks
-    const userFlashcards = (db.flashcards || []).filter((card) =>
+    // Return only flashcards linked to the user's tasks
+    let userFlashcards = (db.flashcards || []).filter((card) =>
       userTaskIds.has(card.TaskID),
     );
+
+    // Optional: filter by a specific taskId (e.g. /api/flashcards?taskId=3)
+    const { taskId, dueOnly } = req.query;
+    if (taskId !== undefined && taskId !== "") {
+      const targetTaskId = Number(taskId);
+      userFlashcards = userFlashcards.filter(
+        (card) => card.TaskID === targetTaskId,
+      );
+    }
+
+    // Optional: filter to cards due today or earlier (e.g. &dueOnly=true)
+    if (dueOnly === "true") {
+      const endOfToday = new Date();
+      endOfToday.setHours(23, 59, 59, 999);
+
+      userFlashcards = userFlashcards.filter((card) => {
+        if (!card.nextReviewed) return true; // Include cards never reviewed yet
+        return new Date(card.nextReviewed) <= endOfToday;
+      });
+    }
 
     return res.status(200).json(userFlashcards);
   } catch (error) {

@@ -45,14 +45,20 @@ const authRoutes = require("./services/user_authentication_service.js");
 const taskRoutes = require("./services/task_service.js");
 const streakRoutes = require("./services/streak_service.js");
 const progressionRoutes = require("./services/progression_service.js");
-const flashcardRoutes = require("./services/flashcards_service.js");
+const settingsRoutes = require("./services/settings_service.js");
 
 // Mounts all routes onto the root path (/)
 app.use("/", authRoutes);
 app.use("/", taskRoutes);
 app.use("/", streakRoutes);
 app.use("/", progressionRoutes);
+app.use("/", settingsRoutes);
+
+/*
+Add to above when doing flashcards in Sprint 3
+const flashcardRoutes = require("./services/flashcards_service.js");
 app.use("/", flashcardRoutes);
+*/
 
 // Implementing of Iteration Test 2.40
 // Handle oversized payloads (413) and malformed JSON syntax (400)
